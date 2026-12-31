@@ -895,12 +895,12 @@ test('Function: adminRequestLogLine — the process writes one JSON line per /ad
         }
       })
       .toBe(200);
-    await request.get(`${origin}/admin/a%0Ab?token=query-secret`, {
+    await request.get(`${origin}/admin/a%22b?token=query-secret`, {
       headers: { 'CF-Connecting-IP': '203.0.113.7' },
     });
     await request.delete(`${origin}/admin/places`, { data: 'body-secret' });
     const expected = [
-      '{"event":"admin_request","outcome":"refused","status":503,"method":"GET","path":"/admin/a%0Ab","clientIp":"203.0.113.7"}',
+      '{"event":"admin_request","outcome":"refused","status":503,"method":"GET","path":"/admin/a%22b","clientIp":"203.0.113.7"}',
       '{"event":"admin_request","outcome":"refused","status":503,"method":"DELETE","path":"/admin/places","clientIp":null}',
       '',
     ].join('\n');
